@@ -101,7 +101,6 @@ void FactoryBackend::registerTypesQt()
         qRegisterMetaType<qwm::WlanError>("qwm::WlanError");
         qRegisterMetaType<qwm::WlanPerm>("qwm::WlanPerm");
         qRegisterMetaType<qwm::WlanOptions>("qwm::WlanOptions");
-        qRegisterMetaType<qwm::RequestType>("qwm::RequestType");
         qRegisterMetaType<qwm::IfaceState>("qwm::IfaceState");
         qRegisterMetaType<qwm::IfaceOptions>("qwm::IfaceOptions");
         qRegisterMetaType<qwm::AuthAlgo>("qwm::AuthAlgo");
@@ -116,6 +115,7 @@ void FactoryBackend::registerTypesQt()
         qRegisterMetaType<qwm::MapNetworks>("qwm::MapNetworks");
 
         qRegisterMetaType<qwm::CachePolicy>("qwm::CachePolicy");
+    }
 #endif
 }
 
