@@ -1,11 +1,11 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-04
+## Template file version: 2026-12-07
 
 cmake_minimum_required(VERSION 3.28)
 
 # Set project properties
 ## Project main informations
-set(PRJ_COMPANY_ID          legerch)
+set(PRJ_COMPANY_ID          legerch)                # Only letters and digits allowed (no "-" or "_")
 set(PRJ_COMPANY_NAME        "Leger Charlie")
 set(PRJ_ID                  qwlanmanager)           # Only letters and digits allowed (no "-" or "_")
 set(PRJ_READABLE_NAME       "QWlanManager")

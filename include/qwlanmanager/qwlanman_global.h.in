@@ -6,7 +6,7 @@
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2026-12-01
+ * Template file version: 2026-12-07
  */
 
 #include <QtGlobal>
@@ -14,8 +14,10 @@
 /**********************************
  * Library informations
  *********************************/
-#define QWLANMAN_INFO_ID     "@PROJECT_NAME@"
-#define QWLANMAN_INFO_NAME   "@PRJ_READABLE_NAME@"
+#define QWLANMAN_INFO_ID             "@PROJECT_NAME@"
+#define QWLANMAN_INFO_NAME           "@PRJ_READABLE_NAME@"
+#define QWLANMAN_INFO_COMPANY_ID     "@PRJ_COMPANY_ID@"
+#define QWLANMAN_INFO_COMPANY_NAME   "@PRJ_COMPANY_NAME@"
 
 /**********************************
  * Version management
