@@ -32,7 +32,7 @@ public:
     WlanPerm retrieveWlanPermissions();
     WlanError askWlanPermissions();
 
-signals:
+Q_SIGNALS:
     void sPermissionsChanged(qwm::WlanPerm idPerm);
 
 private:

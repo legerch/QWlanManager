@@ -344,13 +344,13 @@ void Manager::doScan(const QUuid &idInterface)
     d_ptr->callOnManagerThread([this, idInterface]
     {
         /* Emit start signal */
-        emit sScanStarted(idInterface);
+        Q_EMIT sScanStarted(idInterface);
 
         /* Retrieve associated interface */
         Interface iface = getInterface(idInterface);
         if(!iface.isValid()){
             qWarning("Unable to perform scan, unknown interface ID [uuid: %s]", qUtf8Printable(idInterface.toString()));
-            emit sScanFailed(idInterface, WlanError::WERR_ITEM_INVALID);
+            Q_EMIT sScanFailed(idInterface, WlanError::WERR_ITEM_INVALID);
             return;
         }
 
@@ -401,13 +401,13 @@ void Manager::doConnect(const QUuid &idInterface, const QString &ssid, const QSt
     d_ptr->callOnManagerThread([this, idInterface, ssid, password]
     {
         /* Emit start signal */
-        emit sConnectionStarted(idInterface, ssid);
+        Q_EMIT sConnectionStarted(idInterface, ssid);
 
         /* Retrieve associated interface */
         Interface iface = getInterface(idInterface);
         if(!iface.isValid()){
             qWarning("Unable to perform connection, unknown interface ID [uuid: %s]", qUtf8Printable(idInterface.toString()));
-            emit sConnectionFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
+            Q_EMIT sConnectionFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
             return;
         }
 
@@ -415,7 +415,7 @@ void Manager::doConnect(const QUuid &idInterface, const QString &ssid, const QSt
         Network net = iface.getNetwork(ssid);
         if(!net.isValid()){
             qWarning("Unable to perform connection, unknown network SSID [ssid: %s]", qUtf8Printable(ssid));
-            emit sConnectionFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
+            Q_EMIT sConnectionFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
             return;
         }
 
@@ -443,13 +443,13 @@ void Manager::doDisconnect(const QUuid &idInterface)
     d_ptr->callOnManagerThread([this, idInterface]
     {
         /* Emit start signal */
-        emit sDisconnectionStarted(idInterface);
+        Q_EMIT sDisconnectionStarted(idInterface);
 
         /* Retrieve associated interface */
         Interface iface = getInterface(idInterface);
         if(!iface.isValid()){
             qWarning("Unable to perform disconnection, unknown interface ID [uuid: %s]", qUtf8Printable(idInterface.toString()));
-            emit sDisconnectionFailed(idInterface, WlanError::WERR_ITEM_INVALID);
+            Q_EMIT sDisconnectionFailed(idInterface, WlanError::WERR_ITEM_INVALID);
             return;
         }
 
@@ -480,13 +480,13 @@ void Manager::doForget(const QUuid &idInterface, const QString &ssid)
     d_ptr->callOnManagerThread([this, idInterface, ssid]
     {
         /* Emit start signal */
-        emit sForgetStarted(idInterface, ssid);
+        Q_EMIT sForgetStarted(idInterface, ssid);
 
         /* Retrieve associated interface */
         Interface iface = getInterface(idInterface);
         if(!iface.isValid()){
             qWarning("Unable to forget network, unknown interface ID [uuid: %s]", qUtf8Printable(idInterface.toString()));
-            emit sForgetFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
+            Q_EMIT sForgetFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
             return;
         }
 
@@ -494,7 +494,7 @@ void Manager::doForget(const QUuid &idInterface, const QString &ssid)
         Network net = iface.getNetwork(ssid);
         if(!net.isValid()){
             qWarning("Unable to forget network, unknown network SSID [ssid: %s]", qUtf8Printable(ssid));
-            emit sForgetFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
+            Q_EMIT sForgetFailed(idInterface, ssid, WlanError::WERR_ITEM_INVALID);
             return;
         }
 

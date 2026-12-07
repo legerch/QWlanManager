@@ -544,7 +544,7 @@ void EngineWinNative::interfaceSignalQualityReceived(const QUuid &idInterface, u
     munet.setSignalQuality(percent);
 
     /* Emit associated signals */
-    emit q_ptr->sSignalQualityChanged(idInterface, percent);
+    Q_EMIT q_ptr->sSignalQualityChanged(idInterface, percent);
 }
 
 /*!
