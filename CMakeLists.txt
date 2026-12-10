@@ -83,6 +83,38 @@ message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PRO
 # Set needed packages
 ## Qt packages
 find_package(QT NAMES Qt6 Qt5 REQUIRED)     # Load Qt CMake specific cfg (set ${QT_VERSION_MAJOR})
+
+## MacOS: deployment target must not be lower than library or Qt minimum (would crash at runtime on older systems)
+## - Main project: raise it to the highest minimum (Qt version is toolchain dependent)
+## - Sub-project: parent project choice is used, only check it
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND CMAKE_OSX_DEPLOYMENT_TARGET)
+    set(PROJECT_MACOS_MIN_REQUIRED "${PROJECT_VERSION_MIN_MACOS}")
+    set(PROJECT_MACOS_MIN_QT "not provided")
+
+    if(DEFINED QT_SUPPORTED_MIN_MACOS_VERSION)  # Only on Qt6
+        set(PROJECT_MACOS_MIN_QT "${QT_SUPPORTED_MIN_MACOS_VERSION}")
+
+        if(PROJECT_MACOS_MIN_QT VERSION_GREATER PROJECT_MACOS_MIN_REQUIRED)
+            set(PROJECT_MACOS_MIN_REQUIRED "${PROJECT_MACOS_MIN_QT}")
+        endif()
+    endif()
+
+    if(CMAKE_OSX_DEPLOYMENT_TARGET VERSION_LESS PROJECT_MACOS_MIN_REQUIRED)
+        string(CONCAT PROJECT_MACOS_MIN_DETAILS
+            "  - ${PROJECT_NAME} minimum: ${PROJECT_VERSION_MIN_MACOS}\n"
+            "  - Qt ${QT_VERSION} minimum: ${PROJECT_MACOS_MIN_QT}\n"
+            "  - Current target: ${CMAKE_OSX_DEPLOYMENT_TARGET}\n"
+        )
+
+        if(PROJECT_IS_TOP_LEVEL)
+            message(STATUS "MacOS deployment target raised from ${CMAKE_OSX_DEPLOYMENT_TARGET} to ${PROJECT_MACOS_MIN_REQUIRED}:\n${PROJECT_MACOS_MIN_DETAILS}")
+            set(CMAKE_OSX_DEPLOYMENT_TARGET "${PROJECT_MACOS_MIN_REQUIRED}")
+        else()
+            message(FATAL_ERROR "MacOS deployment target of parent project is too low for ${PROJECT_NAME} (MacOS ${PROJECT_MACOS_MIN_REQUIRED} or higher is required):\n${PROJECT_MACOS_MIN_DETAILS}")
+        endif()
+    endif()
+endif()
+
 set(PROJECT_QT_COMPONENTS
     Core
     Gui         # Needed by "QDesktopServices" (permissions backends)
@@ -263,11 +295,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     endif()
 
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
-    ## Parent project must not target an older version than library minimum (would crash at runtime on older systems)
-    if(CMAKE_OSX_DEPLOYMENT_TARGET AND CMAKE_OSX_DEPLOYMENT_TARGET VERSION_LESS PROJECT_VERSION_MIN_MACOS)
-        message(FATAL_ERROR "${PROJECT_NAME} requires MacOS ${PROJECT_VERSION_MIN_MACOS} or higher, but project targets MacOS ${CMAKE_OSX_DEPLOYMENT_TARGET}")
-    endif()
-
     set(PROJECT_HEADERS_PRIVATE ${PROJECT_HEADERS_PRIVATE}
         backend/corewlan/enginecorewlan.h
         backend/corewlan/permissioncorewlan.h
