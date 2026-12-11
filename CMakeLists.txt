@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-07
+## Template file version: 2026-12-10
 
 cmake_minimum_required(VERSION 3.28)
 
