@@ -325,7 +325,7 @@ void WorkerCoreWlan::performScan(const qwm::Interface &interface)
 
     const WlanError scanResult = CoreWlan::convertErrFromApi(apiErr);
     if(scanResult != WlanError::WERR_NO_ERROR){
-        emit sScanDone(interface, scanResult, QString(), ListNetworks());
+        Q_EMIT sScanDone(interface, scanResult, QString(), ListNetworks());
         return;
     }
 
@@ -385,7 +385,7 @@ void WorkerCoreWlan::performScan(const qwm::Interface &interface)
     const QString connectedSsid = QString::fromNSString(apiIface.ssid);
 
     /* Worker has finished the scan request */
-    emit sScanDone(interface, scanResult, connectedSsid, listScans);
+    Q_EMIT sScanDone(interface, scanResult, connectedSsid, listScans);
 }
 
 void WorkerCoreWlan::performConnect(const Interface &interface, const Network &network, const QString &passwd, qwm::WlanOptions opts)
@@ -405,7 +405,7 @@ void WorkerCoreWlan::performConnect(const Interface &interface, const Network &n
     }else if(passwd.isEmpty()){
         // Do we allow to ask for admin access ?
         if(!opts.testFlag(WlanOption::WOPT_ALLOW_ADMIN_REQUESTS)){
-            emit sConnectDone(interface, network, WlanError::WERR_NET_PASSKEY);
+            Q_EMIT sConnectDone(interface, network, WlanError::WERR_NET_PASSKEY);
             return;
         }
 
@@ -413,7 +413,7 @@ void WorkerCoreWlan::performConnect(const Interface &interface, const Network &n
         OSStatus idResult = CWKeychainFindWiFiPassword(kCWKeychainDomainSystem, [apiNet ssidData], &apiPwd);
         if(idResult != errSecSuccess){
             qWarning("Unable to retrieve wifi credentials from keychain [ssid: '%s', id-err: %d]", qUtf8Printable(network.getSsid()), idResult);
-            emit sConnectDone(interface, network, WlanError::WERR_NET_PASSKEY);
+            Q_EMIT sConnectDone(interface, network, WlanError::WERR_NET_PASSKEY);
             return;
         }
 
@@ -429,11 +429,11 @@ void WorkerCoreWlan::performConnect(const Interface &interface, const Network &n
         const WlanError idErr = CoreWlan::convertErrFromApi(apiErr);
 
         qCritical("Failed to perform connection request [err: %d]", QWLANMAN_E2I(idErr));
-        emit sConnectDone(interface, network, idErr);
+        Q_EMIT sConnectDone(interface, network, idErr);
         return;
     }
 
-    emit sConnectDone(interface, network, WlanError::WERR_NO_ERROR);
+    Q_EMIT sConnectDone(interface, network, WlanError::WERR_NO_ERROR);
 }
 
 void WorkerCoreWlan::performDisconnect(const Interface &interface)
@@ -441,7 +441,7 @@ void WorkerCoreWlan::performDisconnect(const Interface &interface)
     CWInterface *apiIface = CoreWlan::getApiInterface(interface);
     [apiIface disassociate];
 
-    emit sDisconnectDone(interface, WlanError::WERR_NO_ERROR);
+    Q_EMIT sDisconnectDone(interface, WlanError::WERR_NO_ERROR);
 }
 
 /*!
@@ -458,7 +458,7 @@ void WorkerCoreWlan::performForget(const Interface &interface, const Network &ne
 {
     /* Do we allow to ask for admin access ? */
     if(!opts.testFlag(WlanOption::WOPT_ALLOW_ADMIN_REQUESTS)){
-        emit sForgetDone(interface, network, WlanError::WERR_OPERATION_DENIED);
+        Q_EMIT sForgetDone(interface, network, WlanError::WERR_OPERATION_DENIED);
         return;
     }
 
@@ -467,11 +467,11 @@ void WorkerCoreWlan::performForget(const Interface &interface, const Network &ne
     OSStatus idResult = CWKeychainDeleteWiFiPassword(kCWKeychainDomainSystem, [apiNet ssidData]);
     if(idResult != errSecSuccess){
         qWarning("Unable to delete wifi credentials from keychain [ssid: '%s', id-err: %d]", qUtf8Printable(network.getSsid()), idResult);
-        emit sForgetDone(interface, network, WlanError::WERR_OPERATION_DENIED);
+        Q_EMIT sForgetDone(interface, network, WlanError::WERR_OPERATION_DENIED);
         return;
     }
 
-    emit sForgetDone(interface, network, WlanError::WERR_NO_ERROR);
+    Q_EMIT sForgetDone(interface, network, WlanError::WERR_NO_ERROR);
 }
 
 /*****************************/

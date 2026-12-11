@@ -98,7 +98,7 @@ void ManagerPrivate::interfaceScanNetworks(Interface interface)
                      QWLANMAN_E2I(interface.getState())
             );
 
-            emit q_ptr->sScanFailed(interface.getUid(), WlanError::WERR_IFACE_BUSY);
+            Q_EMIT q_ptr->sScanFailed(interface.getUid(), WlanError::WERR_IFACE_BUSY);
         }
         return;
     }
@@ -118,7 +118,7 @@ void ManagerPrivate::interfaceConnect(Interface interface, Network network, cons
     if(current == network){
         qDebug("Interface '%s' is already connected to '%s', nothing to perform", qUtf8Printable(interface.getName()), qUtf8Printable(network.getSsid()));
 
-        emit q_ptr->sConnectionSucceed(interface.getUid(), network.getSsid());
+        Q_EMIT q_ptr->sConnectionSucceed(interface.getUid(), network.getSsid());
         return;
     }
 
@@ -131,7 +131,7 @@ void ManagerPrivate::interfaceConnect(Interface interface, Network network, cons
     if(isPasswordRequired && password.isEmpty() && network.getProfileName().isEmpty()){
         qWarning("Unable to perform connection, password required [ssid: %s]", qUtf8Printable(network.getSsid()));
 
-        emit q_ptr->sConnectionFailed(interface.getUid(), network.getSsid(), WlanError::WERR_NET_PASSKEY);
+        Q_EMIT q_ptr->sConnectionFailed(interface.getUid(), network.getSsid(), WlanError::WERR_NET_PASSKEY);
         return;
     }
 
@@ -146,7 +146,7 @@ void ManagerPrivate::interfaceConnect(Interface interface, Network network, cons
                      QWLANMAN_E2I(interface.getState())
             );
 
-            emit q_ptr->sConnectionFailed(interface.getUid(), network.getSsid(), WlanError::WERR_IFACE_BUSY);
+            Q_EMIT q_ptr->sConnectionFailed(interface.getUid(), network.getSsid(), WlanError::WERR_IFACE_BUSY);
         }
         return;
     }
@@ -166,7 +166,7 @@ void ManagerPrivate::interfaceDisconnect(Interface interface)
     if(!current.isValid()){
         qDebug("Interface '%s' is already disconnected, nothing to perform", qUtf8Printable(interface.getName()));
 
-        emit q_ptr->sDisconnectionSucceed(interface.getUid());
+        Q_EMIT q_ptr->sDisconnectionSucceed(interface.getUid());
         return;
     }
 
@@ -181,7 +181,7 @@ void ManagerPrivate::interfaceDisconnect(Interface interface)
                      QWLANMAN_E2I(interface.getState())
             );
 
-            emit q_ptr->sDisconnectionFailed(interface.getUid(), WlanError::WERR_IFACE_BUSY);
+            Q_EMIT q_ptr->sDisconnectionFailed(interface.getUid(), WlanError::WERR_IFACE_BUSY);
         }
         return;
     }
@@ -200,7 +200,7 @@ void ManagerPrivate::interfaceForget(Interface interface, Network network)
     if(network.getProfileName().isEmpty()){
         qDebug("Network '%s' is already forgotten for interface '%s', nothing to perform", qUtf8Printable(network.getSsid()), qUtf8Printable(interface.getName()));
 
-        emit q_ptr->sForgetSucceed(interface.getUid(), network.getSsid());
+        Q_EMIT q_ptr->sForgetSucceed(interface.getUid(), network.getSsid());
         return;
     }
 
@@ -219,11 +219,11 @@ void ManagerPrivate::interfaceForget(Interface interface, Network network)
 void ManagerPrivate::handleInterfacesListUpdateDone(const ListInterfaces &ifacesAdded, const ListInterfaces &ifacesRemoved)
 {
     for(const Interface &iface : ifacesAdded){
-        emit q_ptr->sInterfaceAdded(iface);
+        Q_EMIT q_ptr->sInterfaceAdded(iface);
     }
 
     for(const Interface &iface : ifacesRemoved){
-        emit q_ptr->sInterfaceRemoved(iface);
+        Q_EMIT q_ptr->sInterfaceRemoved(iface);
     }
 }
 
@@ -257,7 +257,7 @@ void ManagerPrivate::handleScanDone(const Interface &interface, WlanError idErr,
         const QUuid idInterface = interface.getUid();
 
         if(idErr == WlanError::WERR_NO_ERROR){
-            emit q_ptr->sScanSucceed(idInterface, interface.getListNetworks());
+            Q_EMIT q_ptr->sScanSucceed(idInterface, interface.getListNetworks());
         }else{
 
             qCritical("Scan request has failed [uuid: %s, err: %s (%d)]",
@@ -266,7 +266,7 @@ void ManagerPrivate::handleScanDone(const Interface &interface, WlanError idErr,
                       QWLANMAN_E2I(idErr)
             );
 
-            emit q_ptr->sScanFailed(idInterface, idErr);
+            Q_EMIT q_ptr->sScanFailed(idInterface, idErr);
         }
     });
 }
@@ -281,7 +281,7 @@ void ManagerPrivate::handleConnectDone(const Interface &interface, const QString
             InterfaceMutator miface(interface);
             miface.setConnectedSsid(ssid);
 
-            emit q_ptr->sConnectionSucceed(idInterface, ssid);
+            Q_EMIT q_ptr->sConnectionSucceed(idInterface, ssid);
 
         }else{
             qCritical("Connection request has failed [uuid: %s, ssid: %s, err: %s (%d)]",
@@ -291,7 +291,7 @@ void ManagerPrivate::handleConnectDone(const Interface &interface, const QString
                       QWLANMAN_E2I(idErr)
             );
 
-            emit q_ptr->sConnectionFailed(idInterface, ssid, idErr);
+            Q_EMIT q_ptr->sConnectionFailed(idInterface, ssid, idErr);
         }
     });
 }
@@ -312,7 +312,7 @@ void ManagerPrivate::handleDisconnectDone(const Interface &interface, WlanError 
             InterfaceMutator miface(interface);
             miface.setConnectedSsid();
 
-            emit q_ptr->sDisconnectionSucceed(idInterface);
+            Q_EMIT q_ptr->sDisconnectionSucceed(idInterface);
 
         }else{
             qCritical("Disconnection request has failed [uuid: %s, err: %s (%d)]",
@@ -321,7 +321,7 @@ void ManagerPrivate::handleDisconnectDone(const Interface &interface, WlanError 
                       QWLANMAN_E2I(idErr)
             );
 
-            emit q_ptr->sDisconnectionFailed(idInterface, idErr);
+            Q_EMIT q_ptr->sDisconnectionFailed(idInterface, idErr);
         }
     });
 }
@@ -330,7 +330,7 @@ void ManagerPrivate::handleForgetDone(const Interface &interface, const Network 
 {
     /* Do operation succeed ? */
     if(idErr != WlanError::WERR_NO_ERROR){
-        emit q_ptr->sForgetFailed(interface.getUid(), network.getSsid(), idErr);
+        Q_EMIT q_ptr->sForgetFailed(interface.getUid(), network.getSsid(), idErr);
         return;
     }
 
@@ -338,7 +338,7 @@ void ManagerPrivate::handleForgetDone(const Interface &interface, const Network 
     NetworkMutator munet(network);
     munet.setProfileName("");
 
-    emit q_ptr->sForgetSucceed(interface.getUid(), network.getSsid());
+    Q_EMIT q_ptr->sForgetSucceed(interface.getUid(), network.getSsid());
 }
 
 /*!

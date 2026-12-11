@@ -43,7 +43,7 @@ public:
     void doDisconnect(const QUuid &idInterface);
     void doForget(const QUuid &idInterface, const QString &ssid);
 
-signals:
+Q_SIGNALS:
     void sInterfaceAdded(qwm::Interface interface);
     void sInterfaceRemoved(qwm::Interface interface);
 

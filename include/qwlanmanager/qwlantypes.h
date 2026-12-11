@@ -1,7 +1,7 @@
 #ifndef QWLANMAN_QWLANTYPES_H
 #define QWLANMAN_QWLANTYPES_H
 
-#include "qwlanman_global.h"
+#include "qwlanmanager/qwlanman_global.h"
 
 #include <QObject>
 #include <QVersionNumber>

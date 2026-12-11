@@ -69,7 +69,7 @@ void PermissionsPrivate::setStatus(WlanPerm idPerm)
 
     /* Notify change (outside lock, from thread owning permissions object) */
     QMetaObject::invokeMethod(q_ptr, [this, idPerm]{
-        emit q_ptr->sPermissionsChanged(idPerm);
+        Q_EMIT q_ptr->sPermissionsChanged(idPerm);
     }, Qt::AutoConnection);
 }
 

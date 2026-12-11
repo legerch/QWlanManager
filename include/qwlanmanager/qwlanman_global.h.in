@@ -2,11 +2,11 @@
 #define QWLANMAN_GLOBAL_H
 
 /*!
- * \file qwlanman_global.h
+ * \file
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2026-11-25
+ * Template file version: 2026-12-11
  */
 
 #include <QtGlobal>
@@ -14,8 +14,10 @@
 /**********************************
  * Library informations
  *********************************/
-#define QWLANMAN_INFO_ID     "@PROJECT_NAME@"
-#define QWLANMAN_INFO_NAME   "@PRJ_READABLE_NAME@"
+#define QWLANMAN_INFO_ID             "@PROJECT_NAME@"
+#define QWLANMAN_INFO_NAME           "@PRJ_READABLE_NAME@"
+#define QWLANMAN_INFO_COMPANY_ID     "@PRJ_COMPANY_ID@"
+#define QWLANMAN_INFO_COMPANY_NAME   "@PRJ_COMPANY_NAME@"
 
 /**********************************
  * Version management
@@ -24,6 +26,7 @@
 /*!
  * \brief Use to perform compilation version comparisons
  * \details
+ * Each version field must be in range [0, 255]. \n
  * For example:
  * \code{.cpp}
  * #if QWLANMAN_VERSION >= QWLANMAN_VERSION_ENCODE(1,0,0)
@@ -33,13 +36,20 @@
  * #endif
  * \endcode
  */
-#define QWLANMAN_VERSION_ENCODE(major, minor, patch)    ((major) * 10000 + (minor) * 100 + (patch))
+#define QWLANMAN_VERSION_ENCODE(major, minor, patch)    (((major) << 16) | ((minor) << 8) | (patch))
 
 #define QWLANMAN_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
 #define QWLANMAN_VERSION_MINOR @PROJECT_VERSION_MINOR@
 #define QWLANMAN_VERSION_PATCH @PROJECT_VERSION_PATCH@
 #define QWLANMAN_VERSION       QWLANMAN_VERSION_ENCODE(QWLANMAN_VERSION_MAJOR, QWLANMAN_VERSION_MINOR, QWLANMAN_VERSION_PATCH)
 #define QWLANMAN_VERSION_STR   "@PROJECT_VERSION@"
+
+/**********************************
+ * Operating system detection
+ *********************************/
+#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+#   define QWLANMAN_OS_LINUX_ONLY    /**< Defined only on Linux desktop distributions (Ubuntu, Fedora, Arch, etc...), Android also defines "Q_OS_LINUX" */
+#endif
 
 /*!
  * \cond INTERNAL
@@ -48,7 +58,11 @@
 /**********************************
  * Library management
  *********************************/
-#if defined(QWLANMAN_LIBRARY_BUILD)
+#cmakedefine QWLANMAN_STATIC  /**< Defined by CMake when library is built as static library */
+
+#if defined(QWLANMAN_STATIC)
+#  define QWLANMAN_EXPORT
+#elif defined(QWLANMAN_LIBRARY_BUILD)
 #  define QWLANMAN_EXPORT Q_DECL_EXPORT
 #else
 #  define QWLANMAN_EXPORT Q_DECL_IMPORT
@@ -58,7 +72,7 @@
  * Deprecations warnings
  *********************************/
 #define QWLANMAN_DEPREC              [[deprecated]]          /**< Use to mark a method as deprecated. \n\code{.cpp}QWLANMAN_DEPREC void myOldFct(); \endcode */
-#define QWLANMAN_DEPREC_X(reason)    [[deprecated(reason)]] 	/**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}QWLANMAN_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
+#define QWLANMAN_DEPREC_X(reason)    [[deprecated(reason)]]  /**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}QWLANMAN_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
 
 /**********************************
  * Custom macros used to detect custom
@@ -68,7 +82,7 @@
  * - GCC: https://gcc.gnu.org/onlinedocs/gcc-13.2.0/cpp/_005f_005fhas_005fbuiltin.html
  * - Clang: https://clang.llvm.org/docs/LanguageExtensions.html#has-builtin
  *********************************/
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__has_builtin)
 #   define QWLANMAN_BUILTIN(x)  __has_builtin(x)
 #else
 #   define QWLANMAN_BUILTIN(x)  0
