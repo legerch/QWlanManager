@@ -10,7 +10,7 @@ var searchData=
   ['cipheralgo_7',['CipherAlgo',['../namespaceqwm.html#abe54bd49a2287794117589c5aba92bad',1,'qwm']]],
   ['cipheralgotostring_8',['cipherAlgoToString',['../namespaceqwm.html#a600b808cb0d22350e87e0126ee026742',1,'qwm']]],
   ['cmake_20options_9',['3.2. CMake options',['../index.html#autotoc_md32-cmake-options',1,'']]],
-  ['cmake_20usage_10',['3.1. CMake usage',['../index.html#autotoc_md31-cmake-usage',1,'']]],
+  ['cmake_20usage_10',['3.1. CMake Usage',['../index.html#autotoc_md31-cmake-usage',1,'']]],
   ['compatibility_11',['4.2.1. Compatibility',['../index.html#autotoc_md421-compatibility',1,'']]],
   ['compilation_20time_12',['4.2.2. Compilation time',['../index.html#autotoc_md422-compilation-time',1,'']]]
 ];

@@ -13,7 +13,8 @@ var searchData=
   ['2_20compilation_20time_10',['4.2.2. Compilation time',['../index.html#autotoc_md422-compilation-time',1,'']]],
   ['2_20dependencies_11',['2.2. Dependencies',['../index.html#autotoc_md22-dependencies',1,'']]],
   ['2_20library_20version_12',['4.2. Library version',['../index.html#autotoc_md42-library-version',1,'']]],
-  ['2_20requirements_13',['2. Requirements',['../index.html#autotoc_md2-requirements',1,'']]],
-  ['2_20specific_20behaviours_14',['1.2.2. Specific behaviours',['../index.html#autotoc_md122-specific-behaviours',1,'']]],
-  ['2_20supported_20platforms_15',['1.2. Supported platforms',['../index.html#autotoc_md12-supported-platforms',1,'']]]
+  ['2_20link_20library_13',['3.1.2. Link library',['../index.html#autotoc_md312-link-library',1,'']]],
+  ['2_20requirements_14',['2. Requirements',['../index.html#autotoc_md2-requirements',1,'']]],
+  ['2_20specific_20behaviours_15',['1.2.2. Specific behaviours',['../index.html#autotoc_md122-specific-behaviours',1,'']]],
+  ['2_20supported_20platforms_16',['1.2. Supported platforms',['../index.html#autotoc_md12-supported-platforms',1,'']]]
 ];

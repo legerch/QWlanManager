@@ -12,7 +12,8 @@ var searchData=
   ['ifaceoptionstostring_9',['ifaceOptionsToString',['../namespaceqwm.html#a3c0aecd3216f220b8114c5db56484420',1,'qwm']]],
   ['ifacestate_10',['IfaceState',['../namespaceqwm.html#a152b6d2696310614e3bddc58f11b9dd2',1,'qwm']]],
   ['ifacestatetostring_11',['ifaceStateToString',['../namespaceqwm.html#aea67ea13d5410db93ebca93b6b4b420d',1,'qwm']]],
-  ['interface_12',['Interface',['../classqwm_1_1_interface.html',1,'qwm']]],
-  ['isbusy_13',['isBusy',['../classqwm_1_1_interface.html#ad73d3fb6ccaa6306fdb86a7f640a0c28',1,'qwm::Interface']]],
-  ['isvalid_14',['isValid',['../classqwm_1_1_interface.html#a55d2686aea4171c767e8c89398356a63',1,'qwm::Interface::isValid()'],['../classqwm_1_1_network.html#a2337e26429fc63c103fae964ce7c9598',1,'qwm::Network::isValid()']]]
+  ['install_20library_12',['3.1.3. Install library',['../index.html#autotoc_md313-install-library',1,'']]],
+  ['interface_13',['Interface',['../classqwm_1_1_interface.html',1,'qwm']]],
+  ['isbusy_14',['isBusy',['../classqwm_1_1_interface.html#ad73d3fb6ccaa6306fdb86a7f640a0c28',1,'qwm::Interface']]],
+  ['isvalid_15',['isValid',['../classqwm_1_1_interface.html#a55d2686aea4171c767e8c89398356a63',1,'qwm::Interface::isValid()'],['../classqwm_1_1_network.html#a2337e26429fc63c103fae964ce7c9598',1,'qwm::Network::isValid()']]]
 ];
