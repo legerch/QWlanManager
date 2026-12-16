@@ -37,7 +37,7 @@ public:
     Network();
 
     Network(const Network &other);
-    Network(Network &&other);
+    Network(Network &&other) noexcept;
 
     ~Network();
 
@@ -52,7 +52,7 @@ public:
 
 public:
     Network& operator=(const Network &other);
-    Network& operator=(Network &&other);
+    Network& operator=(Network &&other) noexcept;
 
 public:
     bool operator==(const Network &other) const;

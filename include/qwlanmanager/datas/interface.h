@@ -38,7 +38,7 @@ public:
     Interface();
 
     Interface(const Interface &other);
-    Interface(Interface &&other);
+    Interface(Interface &&other) noexcept;
 
     ~Interface();
 

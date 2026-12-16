@@ -58,7 +58,7 @@ Interface::Interface()
 }
 
 Interface::Interface(const Interface &other) = default;
-Interface::Interface(Interface &&other) = default;
+Interface::Interface(Interface &&other) noexcept = default;
 
 Interface::~Interface() = default;
 

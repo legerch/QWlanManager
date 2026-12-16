@@ -58,7 +58,7 @@ Network::Network()
 }
 
 Network::Network(const Network &other) = default;
-Network::Network(Network &&other) = default;
+Network::Network(Network &&other) noexcept = default;
 
 Network::~Network() = default;
 
@@ -133,7 +133,7 @@ uint Network::getSignalQuality() const
 }
 
 Network& Network::operator=(const Network &other) = default;
-Network& Network::operator=(Network &&other) = default;
+Network& Network::operator=(Network &&other) noexcept = default;
 
 /*!
  * \brief Use to compare network instances
