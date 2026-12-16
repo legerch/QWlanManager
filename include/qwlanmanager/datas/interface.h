@@ -32,7 +32,7 @@ class QWLANMAN_EXPORT Interface
     Q_PROPERTY(qwm::CachePolicy cachePolicy READ getCachePolicy WRITE setCachePolicy)
     Q_PROPERTY(qwm::IfaceOptions options READ getOptions WRITE setOptions)
 
-    friend class InterfaceMutator;
+    friend class InterfaceData;
 
 public:
     Interface();

@@ -180,9 +180,7 @@ CoreWlan::CWNetworkPtr CoreWlan::makeApiPtrNetwork(CWNetwork *apiNet)
 
 CWInterface* CoreWlan::getApiInterface(const Interface &interface)
 {
-    InterfaceMutator miface(interface);
-
-    CWInterfacePtr iface = std::any_cast<CWInterfacePtr>(miface.getDataEngine());
+    CWInterfacePtr iface = std::any_cast<CWInterfacePtr>(InterfaceData::get(interface)->getDataEngine());
     return iface.get();
 }
 
@@ -534,14 +532,14 @@ ListInterfaces EngineCoreWlan::interfaceListRetrieve()
 
         // Register interface
         Interface iface;
-        InterfaceMutator miface(iface);
+        InterfaceData *diface = InterfaceData::get(iface);
 
-        miface.setUid(uid);
-        miface.setHwAddress(hwAddr);
-        miface.setName(name);
-        miface.setDescription("");
+        diface->setUid(uid);
+        diface->setHwAddress(hwAddr);
+        diface->setName(name);
+        diface->setDescription("");
 
-        miface.setDataEngine(CoreWlan::makeApiPtrInterface(apiIface));
+        diface->setDataEngine(CoreWlan::makeApiPtrInterface(apiIface));
 
         listIfaces.append(iface);
     }

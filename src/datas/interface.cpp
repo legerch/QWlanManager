@@ -30,7 +30,7 @@
  *
  * \note
  * To modify internal properties of this object,
- * use the class \c qwm::InterfaceMutator
+ * use \c qwm::InterfaceData::get()
  *
  * \endcond
  */
@@ -97,8 +97,7 @@ bool Interface::isBusy() const
  */
 IfaceState Interface::getState() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_state;
+    return d_ptr->getState();
 }
 
 /*!
@@ -111,8 +110,7 @@ IfaceState Interface::getState() const
  */
 IfaceOptions Interface::getOptions() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_opts;
+    return d_ptr->getOptions();
 }
 
 /*!
@@ -124,8 +122,7 @@ IfaceOptions Interface::getOptions() const
  */
 QUuid Interface::getUid() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_uid;
+    return d_ptr->getUid();
 }
 
 /*!
@@ -138,8 +135,7 @@ QUuid Interface::getUid() const
  */
 QString Interface::getHwAddress() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_hwAddress;
+    return d_ptr->getHwAddress();
 }
 
 /*!
@@ -150,8 +146,7 @@ QString Interface::getHwAddress() const
  */
 QString Interface::getName() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_name;
+    return d_ptr->getName();
 }
 
 /*!
@@ -162,8 +157,7 @@ QString Interface::getName() const
  */
 QString Interface::getDescription() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_description;
+    return d_ptr->getDescription();
 }
 
 /*!
@@ -174,8 +168,7 @@ QString Interface::getDescription() const
  */
 CachePolicy Interface::getCachePolicy() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_cachePolicy;
+    return d_ptr->getCachePolicy();
 }
 
 /*!
@@ -190,8 +183,7 @@ CachePolicy Interface::getCachePolicy() const
  */
 MapNetworks Interface::getMapNetworks() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_mapNets;
+    return d_ptr->getMapNetworks();
 }
 
 /*!
@@ -206,8 +198,7 @@ MapNetworks Interface::getMapNetworks() const
  */
 ListNetworks Interface::getListNetworks() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_mapNets.values();
+    return d_ptr->getListNetworks();
 }
 
 /*!
@@ -225,8 +216,7 @@ ListNetworks Interface::getListNetworks() const
  */
 Network Interface::getNetwork(const QString &ssid) const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_mapNets.value(ssid);
+    return d_ptr->getNetwork(ssid);
 }
 
 /*!
@@ -241,8 +231,7 @@ Network Interface::getNetwork(const QString &ssid) const
  */
 Network Interface::getNetworkConnected() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_mapNets.value(d_ptr->m_connectedSsid);
+    return d_ptr->getNetworkConnected();
 }
 
 /*!
@@ -255,8 +244,7 @@ Network Interface::getNetworkConnected() const
  */
 void Interface::setCachePolicy(const CachePolicy &cachePolicy)
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    d_ptr->m_cachePolicy = cachePolicy;
+    d_ptr->setCachePolicy(cachePolicy);
 }
 
 /*!
@@ -270,8 +258,7 @@ void Interface::setCachePolicy(const CachePolicy &cachePolicy)
  */
 void Interface::setOptions(IfaceOptions opts)
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    d_ptr->m_opts = opts;
+    d_ptr->setOptions(opts);
 }
 
 Interface& Interface::operator=(const Interface &other) = default;

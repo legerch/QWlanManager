@@ -199,7 +199,6 @@ set(PROJECT_HEADERS_PRIVATE
     cache/cachepolicy_priv.h
 
     datas/interfacedata.h
-    datas/interfacemutator.h
     datas/networkdata.h
 
     requests/request.h
@@ -225,7 +224,6 @@ set(PROJECT_SOURCES
 
     datas/interface.cpp
     datas/interfacedata.cpp
-    datas/interfacemutator.cpp
     datas/network.cpp
     datas/networkdata.cpp
 

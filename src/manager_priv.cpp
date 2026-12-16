@@ -104,8 +104,7 @@ void ManagerPrivate::interfaceScanNetworks(Interface interface)
     }
 
     /* Update interface state */
-    InterfaceMutator miface(interface);
-    miface.setState(IfaceState::IFACE_STS_SCANNING);
+    InterfaceData::get(interface)->setState(IfaceState::IFACE_STS_SCANNING);
 
     /* Start scan request */
     interfaceScanNetworksAsync(interface);
@@ -152,8 +151,7 @@ void ManagerPrivate::interfaceConnect(Interface interface, Network network, cons
     }
 
     /* Update interface state */
-    InterfaceMutator miface(interface);
-    miface.setState(IfaceState::IFACE_STS_CONNECTING);
+    InterfaceData::get(interface)->setState(IfaceState::IFACE_STS_CONNECTING);
 
     /* Start connection request */
     interfaceConnectAsync(interface, network, password);
@@ -187,8 +185,7 @@ void ManagerPrivate::interfaceDisconnect(Interface interface)
     }
 
     /* Update interface state */
-    InterfaceMutator miface(interface);
-    miface.setState(IfaceState::IFACE_STS_DISCONNECTING);
+    InterfaceData::get(interface)->setState(IfaceState::IFACE_STS_DISCONNECTING);
 
     /* Start disconnection request */
     interfaceDisconnectAsync(interface);
@@ -245,7 +242,7 @@ void ManagerPrivate::handleInterfacesListUpdateDone(const ListInterfaces &ifaces
  * any other object). \n
  * Only used if scan succeed.
  */
-void ManagerPrivate::handleScanDone(const Interface &interface, WlanError idErr, const QString &connectedSsid, const ListNetworks &listScans)
+void ManagerPrivate::handleScanDone(Interface interface, WlanError idErr, const QString &connectedSsid, const ListNetworks &listScans)
 {
     /* Merge scan results */
     if(idErr == WlanError::WERR_NO_ERROR){
@@ -271,16 +268,14 @@ void ManagerPrivate::handleScanDone(const Interface &interface, WlanError idErr,
     });
 }
 
-void ManagerPrivate::handleConnectDone(const Interface &interface, const QString &ssid, WlanError idErr)
+void ManagerPrivate::handleConnectDone(Interface interface, const QString &ssid, WlanError idErr)
 {
     requestHandleDone(interface, [this, &interface, &ssid, idErr]
     {
         const QUuid idInterface = interface.getUid();
 
         if(idErr == WlanError::WERR_NO_ERROR){
-            InterfaceMutator miface(interface);
-            miface.setConnectedSsid(ssid);
-
+            InterfaceData::get(interface)->setConnectedSsid(ssid);
             Q_EMIT q_ptr->sConnectionSucceed(idInterface, ssid);
 
         }else{
@@ -296,7 +291,7 @@ void ManagerPrivate::handleConnectDone(const Interface &interface, const QString
     });
 }
 
-void ManagerPrivate::handleDisconnectDone(const Interface &interface, WlanError idErr)
+void ManagerPrivate::handleDisconnectDone(Interface interface, WlanError idErr)
 {
     /* Do disconnection is due to a connection attempt ? */
     if(interface.getState() == IfaceState::IFACE_STS_CONNECTING){
@@ -309,9 +304,7 @@ void ManagerPrivate::handleDisconnectDone(const Interface &interface, WlanError 
         const QUuid idInterface = interface.getUid();
 
         if(idErr == WlanError::WERR_NO_ERROR){
-            InterfaceMutator miface(interface);
-            miface.setConnectedSsid();
-
+            InterfaceData::get(interface)->setConnectedSsid();
             Q_EMIT q_ptr->sDisconnectionSucceed(idInterface);
 
         }else{
@@ -326,7 +319,7 @@ void ManagerPrivate::handleDisconnectDone(const Interface &interface, WlanError 
     });
 }
 
-void ManagerPrivate::handleForgetDone(const Interface &interface, Network network, WlanError idErr)
+void ManagerPrivate::handleForgetDone(Interface interface, Network network, WlanError idErr)
 {
     /* Do operation succeed ? */
     if(idErr != WlanError::WERR_NO_ERROR){
@@ -357,10 +350,8 @@ void ManagerPrivate::handleForgetDone(const Interface &interface, Network networ
  * \param[in] listScans
  * Networks found by the scan (new objects, not shared).
  */
-void ManagerPrivate::interfaceNetworksMerge(const Interface &interface, const QString &connectedSsid, const ListNetworks &listScans)
+void ManagerPrivate::interfaceNetworksMerge(Interface interface, const QString &connectedSsid, const ListNetworks &listScans)
 {
-    InterfaceMutator miface(interface);
-
     /* Prepare list of networks */
     MapNetworks prevNets = interface.getMapNetworks();
     MapNetworks mapNets;
@@ -397,18 +388,15 @@ void ManagerPrivate::interfaceNetworksMerge(const Interface &interface, const QS
     }
 
     /* Update interface networks */
-    miface.setNetworks(mapNets, connectedSsid);
+    InterfaceData::get(interface)->setNetworks(mapNets, connectedSsid);
 }
 
-void ManagerPrivate::requestAdd(const Interface &interface, const Request &req)
+void ManagerPrivate::requestAdd(Interface interface, const Request &req)
 {
-    InterfaceMutator miface(interface);
-    RequestsQueue &reqsQueue = miface.getRequestsQueueRef();
-
-    reqsQueue.enqueue(req);
+    InterfaceData::get(interface)->getRequestsQueueRef().enqueue(req);
 }
 
-void ManagerPrivate::requestPerform(const Interface &interface, const Request &req)
+void ManagerPrivate::requestPerform(Interface interface, const Request &req)
 {
     switch(req.getType())
     {
@@ -432,17 +420,17 @@ void ManagerPrivate::requestPerform(const Interface &interface, const Request &r
     }
 }
 
-void ManagerPrivate::requestHandleDone(const Interface &interface, std::function<void()> cbSignals)
+void ManagerPrivate::requestHandleDone(Interface interface, std::function<void()> cbSignals)
 {
     /* Reset interface state */
-    InterfaceMutator miface(interface);
-    miface.setState(IfaceState::IFACE_STS_IDLE);
+    InterfaceData *diface = InterfaceData::get(interface);
+    diface->setState(IfaceState::IFACE_STS_IDLE);
 
     /* Call associated signals */
     cbSignals();
 
     /* Do we have request in pending */
-    RequestsQueue &reqsQueue = miface.getRequestsQueueRef();
+    RequestsQueue &reqsQueue = diface->getRequestsQueueRef();
     if(!reqsQueue.isEmpty()){
         auto req = reqsQueue.dequeue();
         if(req.has_value()){

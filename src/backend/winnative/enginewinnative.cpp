@@ -136,12 +136,12 @@ ListInterfaces EngineWinNative::interfaceListRetrieve()
 
         // Register interface
         Interface iface;
-        InterfaceMutator miface(iface);
+        InterfaceData *diface = InterfaceData::get(iface);
 
-        miface.setUid(QUuid(pAdapter->AdapterName));
-        miface.setHwAddress(pAdapter->PhysicalAddress, pAdapter->PhysicalAddressLength);
-        miface.setName(QString::fromWCharArray(pAdapter->FriendlyName));
-        miface.setDescription(desc);
+        diface->setUid(QUuid(pAdapter->AdapterName));
+        diface->setHwAddress(pAdapter->PhysicalAddress, pAdapter->PhysicalAddressLength);
+        diface->setName(QString::fromWCharArray(pAdapter->FriendlyName));
+        diface->setDescription(desc);
 
         listIfaces.append(iface);
     }
