@@ -2,7 +2,7 @@
 #define QWLANMAN_MANAGER_PRIV_H
 
 #include "datas/interfacemutator.h"
-#include "datas/networkmutator.h"
+#include "datas/networkdata.h"
 
 #include "qwlanmanager/manager.h"
 
@@ -57,7 +57,7 @@ protected:
     void handleScanDone(const Interface &interface, WlanError idErr, const QString &connectedSsid = QString(), const ListNetworks &listScans = ListNetworks());
     void handleConnectDone(const Interface &interface, const QString &ssid, WlanError idErr);
     void handleDisconnectDone(const Interface &interface, WlanError idErr);
-    void handleForgetDone(const Interface &interface, const Network &network, WlanError idErr);
+    void handleForgetDone(const Interface &interface, Network network, WlanError idErr);
 
 private:
     void interfaceNetworksMerge(const Interface &interface, const QString &connectedSsid, const ListNetworks &listScans);

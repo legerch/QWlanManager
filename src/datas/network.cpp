@@ -21,7 +21,7 @@
  *
  * \note
  * This class is thread-safe. \n
- * An interface object is "alive": all its copies share the same datas and
+ * A network object is "alive": all its copies share the same datas and
  * always reflect last known properties.
  *
  * \sa qwm::Manager, qwm::Interface
@@ -30,7 +30,7 @@
  *
  * \note
  * To modify internal properties of this object,
- * use the class \c qwm::NetworkMutator
+ * use \c qwm::NetworkData::get()
  *
  * \endcond
  */
@@ -85,8 +85,7 @@ bool Network::isValid() const
  */
 QString Network::getSsid() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_ssid;
+    return d_ptr->getSsid();
 }
 
 /*!
@@ -97,8 +96,7 @@ QString Network::getSsid() const
  */
 QString Network::getProfileName() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_profileName;
+    return d_ptr->getProfileName();
 }
 
 /*!
@@ -109,8 +107,7 @@ QString Network::getProfileName() const
  */
 AuthAlgo Network::getAuthAlgo() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_idAuth;
+    return d_ptr->getAuthAlgo();
 }
 
 /*!
@@ -121,8 +118,7 @@ AuthAlgo Network::getAuthAlgo() const
  */
 CipherAlgo Network::getCipherAlgo() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_idCipher;
+    return d_ptr->getCipherAlgo();
 }
 
 /*!
@@ -133,8 +129,7 @@ CipherAlgo Network::getCipherAlgo() const
  */
 uint Network::getSignalQuality() const
 {
-    QMutexLocker locker(&d_ptr->m_mutex);
-    return d_ptr->m_signalQuality;
+    return d_ptr->getSignalQuality();
 }
 
 Network& Network::operator=(const Network &other) = default;

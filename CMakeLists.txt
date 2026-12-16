@@ -201,7 +201,6 @@ set(PROJECT_HEADERS_PRIVATE
     datas/interfacedata.h
     datas/interfacemutator.h
     datas/networkdata.h
-    datas/networkmutator.h
 
     requests/request.h
     requests/requestsqueue.h
@@ -229,7 +228,6 @@ set(PROJECT_SOURCES
     datas/interfacemutator.cpp
     datas/network.cpp
     datas/networkdata.cpp
-    datas/networkmutator.cpp
 
     requests/request.cpp
     requests/requestsqueue.cpp

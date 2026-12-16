@@ -405,13 +405,13 @@ WlanError EngineWinNative::interfaceNetworksRetrieve(const Interface &interface,
 
         // Set network properties
         Network net;
-        NetworkMutator munet(net);
+        NetworkData *dnet = NetworkData::get(net);
 
-        munet.setSsid(ssid);
-        munet.setProfileName(profile);
-        munet.setAuthAlgo(WinNative::convertAuthFromApi(apiNet->dot11DefaultAuthAlgorithm));
-        munet.setCipherAlgo(WinNative::convertCipherFromApi(apiNet->dot11DefaultCipherAlgorithm));
-        munet.setSignalQuality(apiNet->wlanSignalQuality);
+        dnet->setSsid(ssid);
+        dnet->setProfileName(profile);
+        dnet->setAuthAlgo(WinNative::convertAuthFromApi(apiNet->dot11DefaultAuthAlgorithm));
+        dnet->setCipherAlgo(WinNative::convertCipherFromApi(apiNet->dot11DefaultCipherAlgorithm));
+        dnet->setSignalQuality(apiNet->wlanSignalQuality);
 
         listScans.append(net);
     }
@@ -460,8 +460,7 @@ WlanError EngineWinNative::interfaceNetworkProfileCreate(Interface interface, Ne
     }
 
     /* Update network informations */
-    NetworkMutator munet(network);
-    munet.setProfileName(profile.getName());
+    NetworkData::get(network)->setProfileName(profile.getName());
 
     return WlanError::WERR_NO_ERROR;
 }
@@ -540,8 +539,7 @@ void EngineWinNative::interfaceSignalQualityReceived(const QUuid &idInterface, u
     }
 
     /* Update network informations */
-    NetworkMutator munet(net);
-    munet.setSignalQuality(percent);
+    NetworkData::get(net)->setSignalQuality(percent);
 
     /* Emit associated signals */
     Q_EMIT q_ptr->sSignalQualityChanged(idInterface, percent);

@@ -31,7 +31,7 @@ class QWLANMAN_EXPORT Network
     Q_PROPERTY(qwm::CipherAlgo cipherAlgo READ getCipherAlgo)
     Q_PROPERTY(uint signalQuality READ getSignalQuality)
 
-    friend class NetworkMutator;
+    friend class NetworkData;
 
 public:
     Network();

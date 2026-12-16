@@ -188,9 +188,7 @@ CWInterface* CoreWlan::getApiInterface(const Interface &interface)
 
 CWNetwork* CoreWlan::getApiNetwork(const Network &network)
 {
-    NetworkMutator munet(network);
-
-    CWNetworkPtr net = std::any_cast<CWNetworkPtr>(munet.getDataEngine());
+    CWNetworkPtr net = std::any_cast<CWNetworkPtr>(NetworkData::get(network)->getDataEngine());
     return net.get();
 }
 
@@ -369,14 +367,14 @@ void WorkerCoreWlan::performScan(const qwm::Interface &interface)
 
         // Set network properties
         Network net;
-        NetworkMutator munet(net);
+        NetworkData *dnet = NetworkData::get(net);
 
-        munet.setSsid(ssid);
-        munet.setProfileName(profile);
-        munet.setAuthAlgo(CoreWlan::searchAuthFromNet(apiNet));
-        munet.setCipherAlgo(CipherAlgo::CIPHER_ALGO_UNKNOWN);
-        munet.setSignalQuality(Helper::calcSignalPercent(apiNet.rssiValue, apiNet.noiseMeasurement));
-        munet.setDataEngine(CoreWlan::makeApiPtrNetwork(apiNet));
+        dnet->setSsid(ssid);
+        dnet->setProfileName(profile);
+        dnet->setAuthAlgo(CoreWlan::searchAuthFromNet(apiNet));
+        dnet->setCipherAlgo(CipherAlgo::CIPHER_ALGO_UNKNOWN);
+        dnet->setSignalQuality(Helper::calcSignalPercent(apiNet.rssiValue, apiNet.noiseMeasurement));
+        dnet->setDataEngine(CoreWlan::makeApiPtrNetwork(apiNet));
 
         listScans.append(net);
     }

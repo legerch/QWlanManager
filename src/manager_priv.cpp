@@ -326,7 +326,7 @@ void ManagerPrivate::handleDisconnectDone(const Interface &interface, WlanError 
     });
 }
 
-void ManagerPrivate::handleForgetDone(const Interface &interface, const Network &network, WlanError idErr)
+void ManagerPrivate::handleForgetDone(const Interface &interface, Network network, WlanError idErr)
 {
     /* Do operation succeed ? */
     if(idErr != WlanError::WERR_NO_ERROR){
@@ -335,8 +335,7 @@ void ManagerPrivate::handleForgetDone(const Interface &interface, const Network 
     }
 
     /* Update network informations */
-    NetworkMutator munet(network);
-    munet.setProfileName("");
+    NetworkData::get(network)->setProfileName("");
 
     Q_EMIT q_ptr->sForgetSucceed(interface.getUid(), network.getSsid());
 }
@@ -375,13 +374,10 @@ void ManagerPrivate::interfaceNetworksMerge(const Interface &interface, const QS
         Network net = scanned;
         if(prevNets.contains(ssid)){
             net = prevNets.take(ssid);
-
-            NetworkMutator munet(net);
-            munet.updateFrom(scanned);
+            NetworkData::get(net)->updateFrom(*NetworkData::get(scanned));
         }
 
-        NetworkMutator munet(net);
-        munet.getCacheRef().markSeen(now);
+        NetworkData::get(net)->getCacheRef().markSeen(now);
 
         mapNets.insert(ssid, net);
     }
@@ -390,9 +386,7 @@ void ManagerPrivate::interfaceNetworksMerge(const Interface &interface, const QS
     const CachePolicy policy = interface.getCachePolicy();
     for(auto it = prevNets.cbegin(); it != prevNets.cend(); ++it){
         Network net = it.value();
-        NetworkMutator munet(net);
-
-        CacheInfo &cache = munet.getCacheRef();
+        CacheInfo &cache = NetworkData::get(net)->getCacheRef();
         cache.markUnseen();
 
         if(cache.isExpired(policy, now)){

@@ -1,7 +1,6 @@
 #include "interfacemutator.h"
 
 #include "interfacedata.h"
-#include "networkmutator.h"
 
 /*****************************/
 /* Class documentations      */
