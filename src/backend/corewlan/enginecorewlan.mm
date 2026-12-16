@@ -180,17 +180,13 @@ CoreWlan::CWNetworkPtr CoreWlan::makeApiPtrNetwork(CWNetwork *apiNet)
 
 CWInterface* CoreWlan::getApiInterface(const Interface &interface)
 {
-    InterfaceMutator miface(interface);
-
-    CWInterfacePtr iface = std::any_cast<CWInterfacePtr>(miface.getDataEngine());
+    CWInterfacePtr iface = std::any_cast<CWInterfacePtr>(InterfaceData::get(interface)->getDataEngine());
     return iface.get();
 }
 
 CWNetwork* CoreWlan::getApiNetwork(const Network &network)
 {
-    NetworkMutator munet(network);
-
-    CWNetworkPtr net = std::any_cast<CWNetworkPtr>(munet.getDataEngine());
+    CWNetworkPtr net = std::any_cast<CWNetworkPtr>(NetworkData::get(network)->getDataEngine());
     return net.get();
 }
 
@@ -369,14 +365,14 @@ void WorkerCoreWlan::performScan(const qwm::Interface &interface)
 
         // Set network properties
         Network net;
-        NetworkMutator munet(net);
+        NetworkData *dnet = NetworkData::get(net);
 
-        munet.setSsid(ssid);
-        munet.setProfileName(profile);
-        munet.setAuthAlgo(CoreWlan::searchAuthFromNet(apiNet));
-        munet.setCipherAlgo(CipherAlgo::CIPHER_ALGO_UNKNOWN);
-        munet.setSignalQuality(Helper::calcSignalPercent(apiNet.rssiValue, apiNet.noiseMeasurement));
-        munet.setDataEngine(CoreWlan::makeApiPtrNetwork(apiNet));
+        dnet->setSsid(ssid);
+        dnet->setProfileName(profile);
+        dnet->setAuthAlgo(CoreWlan::searchAuthFromNet(apiNet));
+        dnet->setCipherAlgo(CipherAlgo::CIPHER_ALGO_UNKNOWN);
+        dnet->setSignalQuality(Helper::calcSignalPercent(apiNet.rssiValue, apiNet.noiseMeasurement));
+        dnet->setDataEngine(CoreWlan::makeApiPtrNetwork(apiNet));
 
         listScans.append(net);
     }
@@ -536,14 +532,14 @@ ListInterfaces EngineCoreWlan::interfaceListRetrieve()
 
         // Register interface
         Interface iface;
-        InterfaceMutator miface(iface);
+        InterfaceData *diface = InterfaceData::get(iface);
 
-        miface.setUid(uid);
-        miface.setHwAddress(hwAddr);
-        miface.setName(name);
-        miface.setDescription("");
+        diface->setUid(uid);
+        diface->setHwAddress(hwAddr);
+        diface->setName(name);
+        diface->setDescription("");
 
-        miface.setDataEngine(CoreWlan::makeApiPtrInterface(apiIface));
+        diface->setDataEngine(CoreWlan::makeApiPtrInterface(apiIface));
 
         listIfaces.append(iface);
     }

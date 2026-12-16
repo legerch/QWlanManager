@@ -49,18 +49,18 @@ ListInterfaces EngineMock::interfaceListRetrieve()
 
     /* Fill with mock values */
     Interface iface1;
-    InterfaceMutator miface1(iface1);
-    miface1.setUid(UID_IFACE1);
-    miface1.setHwAddress("11:22:33:44:55:66");
-    miface1.setName("Wifi 1");
-    miface1.setDescription("Example of adapter 1");
+    InterfaceData *diface1 = InterfaceData::get(iface1);
+    diface1->setUid(UID_IFACE1);
+    diface1->setHwAddress("11:22:33:44:55:66");
+    diface1->setName("Wifi 1");
+    diface1->setDescription("Example of adapter 1");
 
     Interface iface2;
-    InterfaceMutator miface2(iface2);
-    miface2.setUid(UID_IFACE2);
-    miface2.setHwAddress("77:88:99:00:AA:BB");
-    miface2.setName("Wifi 2");
-    miface2.setDescription("Example of adapter 2");
+    InterfaceData *diface2 = InterfaceData::get(iface2);
+    diface2->setUid(UID_IFACE2);
+    diface2->setHwAddress("77:88:99:00:AA:BB");
+    diface2->setName("Wifi 2");
+    diface2->setDescription("Example of adapter 2");
 
     return {iface1, iface2};
 }

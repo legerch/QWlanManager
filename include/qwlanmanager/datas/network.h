@@ -31,13 +31,13 @@ class QWLANMAN_EXPORT Network
     Q_PROPERTY(qwm::CipherAlgo cipherAlgo READ getCipherAlgo)
     Q_PROPERTY(uint signalQuality READ getSignalQuality)
 
-    friend class NetworkMutator;
+    friend class NetworkData;
 
 public:
     Network();
 
     Network(const Network &other);
-    Network(Network &&other);
+    Network(Network &&other) noexcept;
 
     ~Network();
 
@@ -52,7 +52,7 @@ public:
 
 public:
     Network& operator=(const Network &other);
-    Network& operator=(Network &&other);
+    Network& operator=(Network &&other) noexcept;
 
 public:
     bool operator==(const Network &other) const;

@@ -1,8 +1,8 @@
 #ifndef QWLANMAN_MANAGER_PRIV_H
 #define QWLANMAN_MANAGER_PRIV_H
 
-#include "datas/interfacemutator.h"
-#include "datas/networkmutator.h"
+#include "datas/interfacedata.h"
+#include "datas/networkdata.h"
 
 #include "qwlanmanager/manager.h"
 
@@ -54,17 +54,17 @@ protected:
 protected:
     void handleInterfacesListUpdateDone(const ListInterfaces &ifacesAdded, const ListInterfaces &ifacesRemoved);
 
-    void handleScanDone(const Interface &interface, WlanError idErr, const QString &connectedSsid = QString(), const ListNetworks &listScans = ListNetworks());
-    void handleConnectDone(const Interface &interface, const QString &ssid, WlanError idErr);
-    void handleDisconnectDone(const Interface &interface, WlanError idErr);
-    void handleForgetDone(const Interface &interface, const Network &network, WlanError idErr);
+    void handleScanDone(Interface interface, WlanError idErr, const QString &connectedSsid = QString(), const ListNetworks &listScans = ListNetworks());
+    void handleConnectDone(Interface interface, const QString &ssid, WlanError idErr);
+    void handleDisconnectDone(Interface interface, WlanError idErr);
+    void handleForgetDone(Interface interface, Network network, WlanError idErr);
 
 private:
-    void interfaceNetworksMerge(const Interface &interface, const QString &connectedSsid, const ListNetworks &listScans);
+    void interfaceNetworksMerge(Interface interface, const QString &connectedSsid, const ListNetworks &listScans);
 
-    void requestAdd(const Interface &interface, const Request &req);
-    void requestPerform(const Interface &interface, const Request &req);
-    void requestHandleDone(const Interface &interface, std::function<void()> cbSignals);
+    void requestAdd(Interface interface, const Request &req);
+    void requestPerform(Interface interface, const Request &req);
+    void requestHandleDone(Interface interface, std::function<void()> cbSignals);
 
 protected:
     mutable QMutex m_mutex;

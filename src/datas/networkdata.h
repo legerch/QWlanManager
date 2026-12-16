@@ -7,6 +7,8 @@
 #include <any>
 
 #include "cache/cacheinfo.h"
+
+#include "qwlanmanager/datas/network.h"
 #include "qwlanmanager/qwlantypes.h"
 
 /*****************************/
@@ -26,10 +28,34 @@ public:
     NetworkData();
 
 public:
+    static NetworkData* get(Network &network);
+    static const NetworkData* get(const Network &network);
+
+public:
+    QString getSsid() const;
+    QString getProfileName() const;
+    AuthAlgo getAuthAlgo() const;
+    CipherAlgo getCipherAlgo() const;
+    uint getSignalQuality() const;
+    std::any getDataEngine() const;
+    
+    CacheInfo& getCacheRef();
+
+public:
+    void setSsid(const QString &ssid);
+    void setProfileName(const QString &profile);
+    void setAuthAlgo(AuthAlgo idAuth);
+    void setCipherAlgo(CipherAlgo idCipher);
+    void setSignalQuality(uint quality);
+    void setDataEngine(const std::any &data);
+
+    void updateFrom(const NetworkData &other);
+
+public:
     bool operator==(const NetworkData &other) const;
     bool operator!=(const NetworkData &other) const;
 
-public:
+private:
     mutable QMutex m_mutex;
 
     QString m_ssid;
