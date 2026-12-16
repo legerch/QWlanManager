@@ -77,3 +77,34 @@
 - In a thread-safe class, every method that is not thread-safe (e.g. returning a
   reference or a pointer to internal datas, which escapes the lock) must have a
   `\warning` in its documentation block explaining why and how to use it safely.
+
+## 6. Project context
+
+- **qwlanmanager** is a cross-platform Qt library (Qt5 and Qt6, C++17 minimum) to manage
+  WLAN interfaces and networks (scan, connect, disconnect, forget) without OS dependencies.
+- The library version is below `1.0.0`: the API/ABI may still break. Such breaks do not
+  require a `CHANGELOG.md` entry.
+- Layout:
+  - public API in `include/qwlanmanager/`
+  - private implementation in `src/`, with one folder per backend in `src/backend/`.
+- Backends are selected in `FactoryBackend` class
+
+## 7. Design principles
+
+These principles have been validated and must be respected by any change:
+
+- **Backends report facts, the logic is centralized.** Backends only report what the system
+  tells them (interfaces found, scan results, connection done...). Decisions (state
+  management, merges, cache, requests queue) are made in `ManagerPrivate` /
+  `PermissionsPrivate`, so that all backends behave the same way.
+- **Shared objects keep the same datas.** `Interface` and `Network` are implicitly shared,
+  "alive" objects: all copies share the same datas. Already known objects are never
+  recreated: they are reused and refreshed (`updateFrom()`), so objects already held by the
+  application stay up to date.
+- **Shared datas use the Qt private idiom.** `InterfaceData` / `NetworkData` (in `src/datas/`)
+  have private members and own their lock. Inside the library, access them through
+  `XxxData::get(object)`; the returned raw pointer must never be stored.
+- **Thread-safety.** The library is thread-safe. Signals are emitted from the owner (manager)
+  thread, never while holding a lock. Backend events are posted to the manager thread
+  before touching any shared state.
+- Private enums go in `src/qwlantypes_priv.h`.
