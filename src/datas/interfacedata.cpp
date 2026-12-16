@@ -250,7 +250,7 @@ void InterfaceData::setConnectedSsid(const QString &ssid)
 void InterfaceData::setNetworks(const MapNetworks &mapNets, const QString &connectedSsid)
 {
     QMutexLocker locker(&m_mutex);
-    
+
     m_mapNets = mapNets;
     m_connectedSsid = connectedSsid;
 }
@@ -269,6 +269,38 @@ void InterfaceData::setDataEngine(const std::any &data)
 {
     QMutexLocker locker(&m_mutex);
     m_dataEngine = data;
+}
+
+/*!
+ * \brief Update interface properties from other interface datas
+ * \details
+ * Only properties reported by backends are updated (hardware address,
+ * name, description and engine data). \n
+ * UID (used as key), state, options, cache policy, networks and requests
+ * queue are left untouched.
+ *
+ * \param[in] other
+ * Interface datas to copy (often from an interfaces list retrieval),
+ * containing new properties.
+ */
+void InterfaceData::updateFrom(const InterfaceData &other)
+{
+    /* Same datas, nothing to do (locking same mutex twice would deadlock) */
+    if(&other == this){
+        return;
+    }
+
+    /*
+     * Lock both datas at once: std::scoped_lock avoids deadlock
+     * whatever the order used by concurrent updates
+     */
+    std::scoped_lock locker(m_mutex, other.m_mutex);
+
+    /* Update properties */
+    m_hwAddress = other.m_hwAddress;
+    m_name = other.m_name;
+    m_description = other.m_description;
+    m_dataEngine = other.m_dataEngine;
 }
 
 bool InterfaceData::operator==(const InterfaceData &other) const

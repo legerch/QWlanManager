@@ -68,6 +68,8 @@ public:
 
     void setDataEngine(const std::any &data);
 
+    void updateFrom(const InterfaceData &other);
+
 public:
     bool operator==(const InterfaceData &other) const;
     bool operator!=(const InterfaceData &other) const;

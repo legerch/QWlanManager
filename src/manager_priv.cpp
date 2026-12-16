@@ -49,8 +49,9 @@ void ManagerPrivate::callOnManagerThread(std::function<void()> fct)
  * \brief Update list of available interfaces
  * \details
  * Backends only report available interfaces (as new objects): already
- * known interfaces objects are reused here, so shared datas already
- * referenced by the application stay the same.
+ * known interfaces objects are reused here (so shared datas already
+ * referenced by the application stay the same), and their properties
+ * are updated from the retrieved ones.
  */
 void ManagerPrivate::interfaceListUpdate()
 {
@@ -67,12 +68,15 @@ void ManagerPrivate::interfaceListUpdate()
         const QUuid uid = found.getUid();
 
         // Reuse known interface object (shared datas must stay the same)
+        Interface iface = found;
         if(ifacesKnown.contains(uid)){
-            ifacesMap.insert(uid, ifacesKnown.take(uid));
+            iface = ifacesKnown.take(uid);
+            InterfaceData::get(iface)->updateFrom(*InterfaceData::get(found));
         }else{
-            ifacesMap.insert(uid, found);
             ifacesAdded.append(found);
         }
+
+        ifacesMap.insert(uid, iface);
     }
 
     /* Update list of interfaces */
